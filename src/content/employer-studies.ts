@@ -1,4 +1,4 @@
-// The four employment projects featured on the home page. The protected
+// The three employment projects featured on the home page. The protected
 // Liquidity study contains only its public teaser; its body stays in Payload.
 
 import type { CaseStudy } from './case-studies'
@@ -239,96 +239,6 @@ export const employerStudies: CaseStudy[] = [
       {
         label: 'Business Today: S1 and S1 Pro launch, 15 August 2021',
         href: 'https://businesstoday.in/latest/corporate/story/ola-electric-scooter-launch-event-live-updates-price-features-images-specifications-mileage-304213-2021-08-15',
-      },
-    ],
-  },
-  {
-    kind: 'employer',
-    slug: 'shell-wells-digitalisation',
-    title: 'Simplifying workflows for Shell’s well engineers',
-    summary:
-      'At CGI, I built two frontend modules for Shell’s well-engineering platform with Vue, Vuex and Kendo UI. They turned manual, spreadsheet-driven processes into guided forms and data-heavy interfaces, inside a shared platform planned for 35 modules.',
-    meta: 'Energy · Bangalore',
-    company: 'CGI, for Shell',
-    logo: 'shell',
-    role: 'Frontend Engineer I',
-    period: 'Jan 2019 — Aug 2020',
-    stack: ['vue', 'kendo', 'sass', 'javascript'],
-    glance: ['2 modules owned', '35-module platform', 'Vue, Vuex + Kendo UI'],
-    blurb:
-      'Built two modules for a well-engineering platform, turning complex operational processes into structured, data-heavy interfaces.',
-    tagline: 'Model the process and its validation before reproducing the spreadsheet.',
-    facts: [
-      { label: 'Company', value: 'CGI · Shell' },
-      { label: 'My role', value: 'Frontend Engineer I' },
-      { label: 'Product', value: 'Well-engineering digitalisation platform' },
-      { label: 'Contribution', value: 'Two frontend modules within a 35-module platform' },
-      { label: 'Timeline', value: 'January 2019–August 2020' },
-    ],
-    problem: [
-      'Well-engineering work combines planning, approvals and reporting, and much of it ran on spreadsheets and email. Moving it onto a platform meant more than recreating tables: the interface had to represent the sequence of the work and check information before it moved to the next step.',
-      'CGI’s platform was planned as 35 modules. I built two of them on the frontend, working within the shared architecture and contributing reusable components to the platform library.',
-    ],
-    ownership: [
-      'Built the frontend of two modules: screens, Vuex state, validation and data grids.',
-      'Contributed reusable components to the shared platform library.',
-      'Optimised rendering and data handling on data-heavy screens.',
-    ],
-    constraints: [
-      'Represent domain-specific workflows for well engineers.',
-      'Fit a common frontend architecture shared by several teams.',
-      'Handle dense tables and forms at real data volumes.',
-      'Meet the project’s SonarQube quality rules.',
-    ],
-    architecture: [
-      'Vue and Vuex within the platform’s shared frontend architecture.',
-      'Kendo UI for grids and forms, with SCSS for the platform’s visual styling.',
-      'Guided process steps that validate input before the workflow advances.',
-      'Reusable components contributed to a common library for other modules.',
-    ],
-    decisions: [
-      {
-        title: 'Make workflow steps explicit',
-        body: 'Each manual process became a guided sequence with validation, so engineers could see what was required and what came next at every step.',
-      },
-      {
-        title: 'Use a mature grid foundation',
-        body: 'Kendo UI supplied sorting, filtering and editing for the grids, so the time went into domain logic rather than rebuilding table mechanics.',
-      },
-      {
-        title: 'Contribute stable patterns to the shared library',
-        body: 'Components that proved themselves in my modules went into the platform library, giving other module teams a consistent starting point and engineers a familiar interface across modules.',
-      },
-    ],
-    stories: [
-      {
-        title: 'Modules that follow the engineers’ workflow',
-        body: 'I encoded what happens next and which information each step requires, so validation and navigation follow the engineers’ real sequence of work rather than a flat form.',
-      },
-      {
-        title: 'Fast screens at real data volumes',
-        body: 'I tuned rendering and data handling on the data-heavy screens against real data volumes, and those patterns carried over to other modules on the platform.',
-      },
-    ],
-    numbers: [
-      { value: '2', label: 'frontend modules I built' },
-      { value: '35', label: 'modules planned across the wider platform' },
-    ],
-    process:
-      'I broke each manual process down into steps, inputs and validation rules, then built them on the platform’s Vue and Vuex conventions, with Kendo UI as the grid and form foundation. I tuned rendering and data handling against real data volumes, so the patterns were ready to reuse across the platform.',
-    outcomes: [
-      'Two manual well-engineering processes now ran as guided, validated workflows on the shared Vue platform.',
-      'Reusable components and performance fixes from these modules went into the shared library, benefiting the platform beyond my own screens.',
-    ],
-    lessons: [
-      'Validate the process model with the engineers who do the work. A sequence can be technically correct and still fit their day poorly.',
-      'Test with representative data volumes before a rendering pattern spreads across modules.',
-      'A shared library is only as useful as its documentation. I would write usage notes alongside every component I contribute.',
-    ],
-    sources: [
-      {
-        label: 'CGI: Shell selects CGI as global Key Application Services supplier (2013)',
-        href: 'https://www.cgi.com/en/Shell-selects-CGI-as-global-key-Application-Services-supplier',
       },
     ],
   },

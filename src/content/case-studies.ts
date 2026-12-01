@@ -4,6 +4,7 @@
 import type { BrandKey } from '@/components/BrandIcon'
 
 import { employerStudies } from './employer-studies'
+import { uiKitStudy } from './ui-kit-study'
 
 export type CaseStudy = {
   slug: string
@@ -464,15 +465,15 @@ export const selectedStudies: CaseStudy[] = [
   },
 ]
 
-export const caseStudies: CaseStudy[] = [...selectedStudies, ...employerStudies]
+export const caseStudies: CaseStudy[] = [...selectedStudies, ...employerStudies, uiKitStudy]
 
-// Exactly the four Work entries on the home page. The three independent
-// projects are featured in Beyond 9–5; together these are the full catalogue.
+// Four featured Work entries, including the independent UI library. The other
+// three independent projects appear in Beyond 9–5; together these are the catalogue.
 const workSlugs = [
   'librechat',
   'wells-fargo-card-replacement',
   'ola-electric-reservations',
-  'shell-wells-digitalisation',
+  'blueprint-ui-kit',
 ]
 export const workStudies: CaseStudy[] = workSlugs.map((slug) =>
   caseStudies.find((study) => study.slug === slug)!,
