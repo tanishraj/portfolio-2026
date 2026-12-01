@@ -96,7 +96,6 @@ export const experience: {
   {
     years: '2019 — 2020',
     company: 'CGI',
-    study: 'shell-wells-digitalisation',
     logo: 'cgi',
     role: 'Frontend Engineer I',
     place: 'Bangalore',

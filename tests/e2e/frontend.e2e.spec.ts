@@ -1,11 +1,48 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 
 import { caseStudies } from '@/content/case-studies'
+import { cvPdfPath } from '@/lib/site'
 
 const pages = ['/', '/lab/event-loop', ...caseStudies.map((study) => `/work/${study.slug}`)]
 
 test.describe('site', () => {
+  test('Lighthouse targets are existing indexable pages', async ({ page }) => {
+    const targets: string[] = JSON.parse(await readFile('lighthouserc.json', 'utf8')).ci.collect.url
+    for (const target of targets) {
+      const url = new URL(target)
+      const response = await page.goto(`${url.pathname}${url.search}`)
+      expect(response?.status(), target).toBe(200)
+      await expect(page.locator('meta[name="robots"][content*="noindex" i]')).toHaveCount(0)
+    }
+  })
+
+  test('CV links and legacy addresses serve the supplied PDF', async ({ page, request }) => {
+    const suppliedPdf = await readFile(`public${cvPdfPath}`)
+    await page.goto('/')
+    const downloads = page.locator('a[download]')
+    await expect(downloads).toHaveCount(3)
+    for (const link of await downloads.all()) {
+      await expect(link).toHaveAttribute('href', cvPdfPath)
+    }
+    const current = await request.get(cvPdfPath)
+    expect(current.status()).toBe(200)
+    expect(current.headers()['content-type']).toContain('application/pdf')
+    expect(await current.body()).toEqual(suppliedPdf)
+    for (const legacy of [
+      '/Tanish-Raj-CV.pdf',
+      '/Tanish-Raj-Node-React-CV(UAE).pdf',
+      '/Tanish-Raj-Node-React-CV%28UAE%29.pdf',
+    ]) {
+      const redirect = await request.get(legacy, { maxRedirects: 0 })
+      expect(redirect.status(), legacy).toBe(308)
+      const download = await request.get(legacy)
+      expect(download.status(), legacy).toBe(200)
+      expect(await download.body(), legacy).toEqual(suppliedPdf)
+    }
+  })
+
   for (const path of pages) {
     for (const colorScheme of ['dark', 'light'] as const) {
       test(`${path} renders, fits a phone and passes axe (${colorScheme})`, async ({
@@ -66,7 +103,7 @@ test.describe('site', () => {
         const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
         expect(serious.map((v) => `${v.id}: ${v.help}`)).toEqual([])
 
-        if (path === '/work/shell-wells-digitalisation') {
+        if (path === '/work/blueprint-ui-kit') {
           await page.screenshot({ path: testInfo.outputPath('case-study-phone.png') })
           await page.locator('#decisions').scrollIntoViewIfNeeded()
           await page.screenshot({ path: testInfo.outputPath('case-study-decisions-phone.png') })
@@ -116,7 +153,7 @@ test.describe('site', () => {
     context,
   }, testInfo) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-    await page.goto('/work/shell-wells-digitalisation')
+    await page.goto('/work/blueprint-ui-kit')
     const headerStyle = await page.locator('h1').evaluate((heading) => {
       const style = getComputedStyle(heading)
       return {
@@ -185,7 +222,9 @@ test.describe('site', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     const response = await page.goto('/no-such-page')
     expect(response?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^This page doesn['’]t exist\.$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      /^This page doesn['’]t exist\.$/,
+    )
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
     await expect(page.locator('footer#contact')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/')
@@ -370,10 +409,20 @@ test.describe('site', () => {
 
   test('removed studies return 404 and are absent from the homepage', async ({ page }) => {
     await page.goto('/')
-    for (const slug of ['bsf-digital-bank', 'rakuten-card-apply', 'thomson-reuters']) {
+    for (const slug of [
+      'bsf-digital-bank',
+      'rakuten-card-apply',
+      'thomson-reuters',
+      'shell-wells-digitalisation',
+    ]) {
       await expect(page.locator(`a[href="/work/${slug}"]`)).toHaveCount(0)
     }
-    for (const slug of ['bsf-digital-bank', 'rakuten-card-apply', 'thomson-reuters']) {
+    for (const slug of [
+      'bsf-digital-bank',
+      'rakuten-card-apply',
+      'thomson-reuters',
+      'shell-wells-digitalisation',
+    ]) {
       const response = await page.goto(`/work/${slug}`)
       expect(response?.status(), slug).toBe(404)
     }
@@ -407,7 +456,7 @@ test.describe('site', () => {
           overflows,
           `${study.slug} at ${width}px: ${JSON.stringify(overflowingElements)}`,
         ).toBe(false)
-        if (width === 1280 && study.slug === 'shell-wells-digitalisation') {
+        if (width === 1280 && study.slug === 'blueprint-ui-kit') {
           await page.locator('#next-study').scrollIntoViewIfNeeded()
           await page.screenshot({ path: testInfo.outputPath('next-study-divider-desktop.png') })
         }

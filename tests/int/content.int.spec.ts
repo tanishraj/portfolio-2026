@@ -11,7 +11,7 @@ const publicStudies = caseStudies.filter((study) => !study.locked)
 const lockedStudies = caseStudies.filter((study) => study.locked)
 
 describe('case studies', () => {
-  // Four employment projects (Work) and three independent projects (Beyond 9–5).
+  // Four featured Work entries and three projects in Beyond 9–5.
   it('are the seven featured on the home page', () => {
     expect(caseStudies.map((study) => study.slug).sort()).toEqual(
       [
@@ -20,13 +20,13 @@ describe('case studies', () => {
         'librechat',
         'notivo',
         'ola-electric-reservations',
-        'shell-wells-digitalisation',
+        'blueprint-ui-kit',
         'wells-fargo-card-replacement',
       ].sort(),
     )
   })
 
-  it('matches the homepage selection with three personal and four employment studies', () => {
+  it('matches the homepage selection with four independent and three employment studies', () => {
     const featured = [
       ...workStudies.map((study) => study.slug),
       ...sideProjects.map((study) => study.slug),
@@ -35,7 +35,9 @@ describe('case studies', () => {
     expect(new Set(featured).size).toBe(7)
     expect(caseStudies.map((study) => study.slug).sort()).toEqual(featured.sort())
     expect(selectedStudies).toHaveLength(3)
-    expect(caseStudies.filter((study) => study.kind === 'employer')).toHaveLength(4)
+    expect(caseStudies.filter((study) => study.kind === 'employer')).toHaveLength(3)
+    expect(caseStudies.filter((study) => study.kind === 'selected')).toHaveLength(4)
+    expect(workStudies[3].slug).toBe('blueprint-ui-kit')
     for (const job of experience.filter((job) => job.study)) {
       expect(featured, job.company).toContain(job.study)
     }
