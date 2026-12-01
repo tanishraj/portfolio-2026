@@ -35,6 +35,8 @@ pnpm dev                      # http://localhost:3000, admin at /admin
 
 ## Quality bar
 
+`pnpm typecheck` generates Next.js declarations before running TypeScript, so it works on a fresh checkout without starting the development server or building the site.
+
 CI runs on every push and pull request: typecheck, lint, unit tests, a production build, end-to-end and accessibility tests, then Lighthouse.
 
 Lighthouse budgets fail the build below 90 for performance, 100 for accessibility and SEO, and 95 for best practices, or if layout shift goes above 0.05. On the production build today, home and a case study score 98 / 100 / 100 / 100 under mobile throttling.
