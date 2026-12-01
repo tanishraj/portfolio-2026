@@ -8,6 +8,16 @@ import { cvPdfPath } from '@/lib/site'
 const pages = ['/', '/lab/event-loop', ...caseStudies.map((study) => `/work/${study.slug}`)]
 
 test.describe('site', () => {
+  test('Lighthouse targets are existing indexable pages', async ({ page }) => {
+    const targets: string[] = JSON.parse(await readFile('lighthouserc.json', 'utf8')).ci.collect.url
+    for (const target of targets) {
+      const url = new URL(target)
+      const response = await page.goto(`${url.pathname}${url.search}`)
+      expect(response?.status(), target).toBe(200)
+      await expect(page.locator('meta[name="robots"][content*="noindex" i]')).toHaveCount(0)
+    }
+  })
+
   test('CV links and legacy addresses serve the supplied PDF', async ({ page, request }) => {
     const suppliedPdf = await readFile(`public${cvPdfPath}`)
     await page.goto('/')
